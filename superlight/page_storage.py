@@ -144,6 +144,13 @@ class StoragePage(Gtk.Stack):
 
     def refresh(self):
         """Called when the page is shown: updates the list of drives, and measures the first time."""
+        self.reload_drives()
+        if not self.measured_once:
+            self.measured_once = True
+            self.measure()
+
+    def reload_drives(self):
+        """Updates the list of drives, keeping the selected one if it is still there."""
         chosen = self.drive.mount if self.drive else None
         self.drives = list_drives()
         self.drive_combo.handler_block_by_func(self.on_drive_changed)
@@ -154,9 +161,6 @@ class StoragePage(Gtk.Stack):
         self.drive_combo.set_visible(len(self.drives) > 1)
         if self.drives:
             self.drive_combo.set_active_id(chosen if any(drive.mount == chosen for drive in self.drives) else self.drives[0].mount)
-        if not self.measured_once:
-            self.measured_once = True
-            self.measure()
 
     def on_drive_changed(self, combo):
         self.drive = next((drive for drive in self.drives if drive.mount == combo.get_active_id()), None)
@@ -177,6 +181,7 @@ class StoragePage(Gtk.Stack):
             self.measurer = Measurer(self.on_measured)
             self.sizes = {}
             self.measuring = set()
+            self.reload_drives()
         # The order matters. Each chunk is told which paths the previous ones took and leaves them out. Personal files
         # and Hidden files come last because they take what is left of the home folder. The buttons use this order too.
         self.chunks = []
@@ -352,12 +357,12 @@ class StoragePage(Gtk.Stack):
             cleanup = chunk.get_cleanup_action(sum(self.sizes.get(path, 0) for path in paths), paths)
             if cleanup:
                 button = Gtk.Button(label=cleanup.label)
-                button.connect("clicked", self.on_cleanup_clicked, chunk, cleanup)
+                button.connect("clicked", self.on_cleanup_clicked, cleanup)
                 self.cleanup_box.pack_start(button, False, False, 0)
         self.cleanup_box.show_all()
 
-    def on_cleanup_clicked(self, _button, chunk, cleanup):
-        self.confirm(cleanup.question, cleanup.warning, cleanup.button, lambda: self.clean(chunk, cleanup.action))
+    def on_cleanup_clicked(self, _button, cleanup):
+        self.confirm(cleanup.question, cleanup.warning, cleanup.button, lambda: self.clean(cleanup.action))
 
     def confirm(self, question, warning, button, action):
         dialog = Gtk.MessageDialog(transient_for=self.window, modal=True, message_type=Gtk.MessageType.QUESTION,
@@ -388,23 +393,18 @@ class StoragePage(Gtk.Stack):
                 here.append(path)
         return here
 
-    def clean(self, chunk, action):
+    def clean(self, action):
         """Runs a cleanup in a thread, then measures again."""
-        self.work(action, chunk)
+        self.work(action)
 
     @run_async
-    def work(self, action, chunk):
+    def work(self, action):
         failures = action()
-        self.cleaned(chunk, failures)
+        self.cleaned(failures)
 
     @run_idle
-    def cleaned(self, chunk, failures):
-        paths = chunk.paths
-        for path in paths:
-            self.sizes.pop(path, None)
-        self.measuring.update(paths)
-        self.measurer.measure(paths)
-        self.show_drive()
+    def cleaned(self, failures):
+        self.measure(force=True)
         if failures:
             dialog = Gtk.MessageDialog(transient_for=self.window, modal=True, message_type=Gtk.MessageType.WARNING,
                                        buttons=Gtk.ButtonsType.CLOSE, text=_("Some files could not be deleted"))
