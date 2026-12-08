@@ -9,12 +9,13 @@ MINIMUM_SHOWN = 50_000_000   # anything smaller gets no row and no button, it is
 class CleanupAction:
     """Contains the information to make a cleanup button and connect it to an action (a callback)."""
 
-    def __init__(self, label, question, warning, button, action):
+    def __init__(self, label, question, warning, button, action, done):
         self.label = label
         self.question = question
         self.warning = warning
         self.button = button
         self.action = action
+        self.done = done
 
 
 class Chunk(ABC):

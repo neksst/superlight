@@ -6,7 +6,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gdk, Gio, GLib, GObject, Gtk, Pango
 
-from superlight import MARGIN, _, format_size
+from superlight import MARGIN, _, format_size, report
 from superlight.common_disk import FolderScanner, delete_paths, move_to_trash
 
 
@@ -390,6 +390,13 @@ class FolderView(Gtk.Box):
             self.store.remove(row.iter)
             self.changed = True
         self.update_summary()
+        removed = len(paths) - len(failed)
+        if removed:
+            if action is move_to_trash:
+                message = gettext.ngettext("%d item moved to the trash", "%d items moved to the trash", removed)
+            else:
+                message = gettext.ngettext("%d item deleted", "%d items deleted", removed)
+            report(self.window, message % removed)
         if failures:
             error = Gtk.MessageDialog(transient_for=self.window, modal=True, message_type=Gtk.MessageType.ERROR,
                                       buttons=Gtk.ButtonsType.CLOSE, text=error_title)

@@ -20,4 +20,5 @@ class Cache(Chunk):
         return CleanupAction(_("Clear Cache…"), _("Clear the cache?"),
                        _("%s of temporary files will be deleted. Programs can be slower the first time they start "
                          "afterwards.") % format_size(size),
-                       _("Clear Cache"), lambda: empty_directory(GLib.get_user_cache_dir()))
+                       _("Clear Cache"), lambda: empty_directory(GLib.get_user_cache_dir()),
+                       _("Cache cleared"))

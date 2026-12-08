@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-26 13:29+0000\n"
+"POT-Creation-Date: 2026-12-08 16:31-0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,30 +18,30 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: data/org.x.superlight.desktop.in:2 superlight/application.py:22
+#: data/org.x.superlight.desktop.in:3 superlight/application.py:22
 #: superlight/application.py:35 superlight/application.py:164
 #: superlight/application.py:174
 msgid "System Monitor"
 msgstr ""
 
-#: data/org.x.superlight.desktop.in:3
+#: data/org.x.superlight.desktop.in:4
 msgid "Monitor system resources and processes"
 msgstr ""
 
-#: data/org.x.superlight.desktop.in:9
+#: data/org.x.superlight.desktop.in:10
 msgid "system;monitor;resources;processes;cpu;memory;task manager;"
 msgstr ""
 
-#: data/org.x.superlight.desktop.in:15 superlight/application.py:47
+#: data/org.x.superlight.desktop.in:16 superlight/application.py:47
 msgid "Resources"
 msgstr ""
 
-#: data/org.x.superlight.desktop.in:19 superlight/application.py:51
+#: data/org.x.superlight.desktop.in:20 superlight/application.py:51
 #: superlight/page_apps.py:18
 msgid "Processes"
 msgstr ""
 
-#: data/org.x.superlight.desktop.in:23 superlight/application.py:52
+#: data/org.x.superlight.desktop.in:24 superlight/application.py:52
 msgid "Storage"
 msgstr ""
 
@@ -70,33 +70,33 @@ msgstr ""
 msgid "< 1 kB/s"
 msgstr ""
 
-#: superlight/common_graphs.py:47 superlight/__init__.py:48
+#: superlight/common_graphs.py:47 superlight/__init__.py:60
 #, python-format
 msgid "%s/s"
 msgstr ""
 
-#: superlight/common_graphs.py:138
+#: superlight/common_graphs.py:150
 msgid "1 min"
 msgstr ""
 
-#: superlight/common_graphs.py:138
+#: superlight/common_graphs.py:150
 #, python-format
 msgid "%d secs"
 msgstr ""
 
-#: superlight/common_graphs.py:458 superlight/page_resources.py:148
-#: superlight/page_resources.py:149
+#: superlight/common_graphs.py:477 superlight/page_resources.py:194
+#: superlight/page_resources.py:195
 #, python-format
 msgid "%d °C"
 msgstr ""
 
-#: superlight/common_graphs.py:479
+#: superlight/common_graphs.py:498
 #, python-format
 msgid "Fan %d"
 msgstr ""
 
-#: superlight/common_graphs.py:495 superlight/page_resources.py:157
-#: superlight/page_resources.py:158
+#: superlight/common_graphs.py:514 superlight/page_resources.py:199
+#: superlight/page_resources.py:200
 #, python-format
 msgid "%d RPM"
 msgstr ""
@@ -110,74 +110,74 @@ msgid "Unknown GPU"
 msgstr ""
 
 #. Translators: Priority
-#: superlight/__init__.py:56
+#: superlight/__init__.py:68
 msgid "Very High"
 msgstr ""
 
 #. Translators: Priority
-#: superlight/__init__.py:59
+#: superlight/__init__.py:71
 msgid "High"
 msgstr ""
 
 #. Translators: Priority
-#: superlight/__init__.py:62
+#: superlight/__init__.py:74
 msgid "Normal"
 msgstr ""
 
 #. Translators: Priority
-#: superlight/__init__.py:65
+#: superlight/__init__.py:77
 msgid "Low"
 msgstr ""
 
 #. Translators: Priority
-#: superlight/__init__.py:67
+#: superlight/__init__.py:79
 msgid "Very Low"
 msgstr ""
 
-#: superlight/__init__.py:76
+#: superlight/__init__.py:88
 #, python-format
 msgid "Today, %s"
 msgstr ""
 
-#: superlight/__init__.py:78
+#: superlight/__init__.py:90
 #, python-format
 msgid "Yesterday, %s"
 msgstr ""
 
 #. Translators: Process
-#: superlight/__init__.py:83
+#: superlight/__init__.py:95
 msgid "Running"
 msgstr ""
 
 #. Translators: Process
-#: superlight/__init__.py:85
+#: superlight/__init__.py:97
 msgid "Sleeping"
 msgstr ""
 
-#: superlight/__init__.py:86
+#: superlight/__init__.py:98
 msgid "Disk Sleep"
 msgstr ""
 
 #. Translators: Process
-#: superlight/__init__.py:88
+#: superlight/__init__.py:100
 msgid "Stopped"
 msgstr ""
 
-#: superlight/__init__.py:89
+#: superlight/__init__.py:101
 msgid "Tracing Stop"
 msgstr ""
 
-#: superlight/__init__.py:90
+#: superlight/__init__.py:102
 msgid "Zombie"
 msgstr ""
 
 #. Translators: Process
-#: superlight/__init__.py:92
+#: superlight/__init__.py:104
 msgid "Dead"
 msgstr ""
 
 #. Translators: Process
-#: superlight/__init__.py:94
+#: superlight/__init__.py:106
 msgctxt "process state"
 msgid "Idle"
 msgstr ""
@@ -195,7 +195,7 @@ msgid "Started"
 msgstr ""
 
 #: superlight/page_apps.py:21 superlight/page_processes.py:25
-#: superlight/page_resources.py:127
+#: superlight/page_resources.py:170
 msgid "CPU"
 msgstr ""
 
@@ -204,13 +204,13 @@ msgid "CPU Time"
 msgstr ""
 
 #: superlight/page_apps.py:23 superlight/page_processes.py:27
-#: superlight/page_resources.py:134 superlight/page_resources.py:135
+#: superlight/page_resources.py:179
 msgid "Memory"
 msgstr ""
 
 #: superlight/page_apps.py:24 superlight/page_processes.py:31
-#: superlight/page_resources.py:137 superlight/page_resources.py:139
-#: superlight/page_resources.py:141 superlight/chunks/swap.py:11
+#: superlight/page_resources.py:183 superlight/page_resources.py:188
+#: superlight/chunks/swap.py:11
 msgid "Swap"
 msgstr ""
 
@@ -231,8 +231,7 @@ msgid "Disk Write Total"
 msgstr ""
 
 #: superlight/page_apps.py:29 superlight/page_processes.py:36
-#: superlight/page_resources.py:130 superlight/page_resources.py:131
-#: superlight/page_resources.py:133
+#: superlight/page_resources.py:174 superlight/page_resources.py:177
 msgid "GPU"
 msgstr ""
 
@@ -249,7 +248,7 @@ msgid "Video Decoder"
 msgstr ""
 
 #: superlight/page_apps.py:48 superlight/page_apps.py:49
-#: superlight/page_apps.py:216
+#: superlight/page_apps.py:239
 msgid "End Application"
 msgstr ""
 
@@ -299,16 +298,36 @@ msgstr ""
 msgid "Could not continue the application"
 msgstr ""
 
-#: superlight/page_apps.py:147
+#: superlight/page_apps.py:58
+#, python-format
+msgid "Application \"%s\" ended"
+msgstr ""
+
+#: superlight/page_apps.py:59
+#, python-format
+msgid "Application \"%s\" killed"
+msgstr ""
+
+#: superlight/page_apps.py:60
+#, python-format
+msgid "Application \"%s\" stopped"
+msgstr ""
+
+#: superlight/page_apps.py:61
+#, python-format
+msgid "Application \"%s\" continued"
+msgstr ""
+
+#: superlight/page_apps.py:170
 msgid "Pauses the application"
 msgstr ""
 
-#: superlight/page_apps.py:210 superlight/page_processes.py:157
+#: superlight/page_apps.py:233 superlight/page_processes.py:167
 msgid "Search"
 msgstr ""
 
-#: superlight/page_apps.py:336 superlight/page_processes.py:350
-#: superlight/page_storage.py:366 superlight/view_folders.py:349
+#: superlight/page_apps.py:360 superlight/page_processes.py:366
+#: superlight/page_storage.py:371 superlight/view_folders.py:349
 #: superlight/view_folders.py:372
 msgid "Cancel"
 msgstr ""
@@ -527,7 +546,7 @@ msgstr ""
 msgid "Charge cycles"
 msgstr ""
 
-#: superlight/page_battery.py:218 superlight/page_resources.py:57
+#: superlight/page_battery.py:218 superlight/page_resources.py:60
 msgid "Temperature"
 msgstr ""
 
@@ -582,7 +601,7 @@ msgid "Shared Memory"
 msgstr ""
 
 #: superlight/page_processes.py:50 superlight/page_processes.py:51
-#: superlight/page_processes.py:174
+#: superlight/page_processes.py:184
 msgid "End Process"
 msgstr ""
 
@@ -623,103 +642,123 @@ msgid "Could not continue the process"
 msgstr ""
 
 #: superlight/page_processes.py:60
+#, python-format
+msgid "Process %d ended"
+msgstr ""
+
+#: superlight/page_processes.py:61
+#, python-format
+msgid "Process %d killed"
+msgstr ""
+
+#: superlight/page_processes.py:62
+#, python-format
+msgid "Process %d stopped"
+msgstr ""
+
+#: superlight/page_processes.py:63
+#, python-format
+msgid "Process %d continued"
+msgstr ""
+
+#: superlight/page_processes.py:65
 msgid "All Processes"
 msgstr ""
 
-#: superlight/page_processes.py:60
+#: superlight/page_processes.py:65
 msgid "My Processes"
 msgstr ""
 
-#: superlight/page_processes.py:60
+#: superlight/page_processes.py:65
 msgid "Active Processes"
 msgstr ""
 
-#: superlight/page_processes.py:70
+#: superlight/page_processes.py:75
 msgid "Pauses the process"
 msgstr ""
 
-#: superlight/page_processes.py:169
+#: superlight/page_processes.py:179
 msgid "Process tree"
 msgstr ""
 
-#: superlight/page_processes.py:170
+#: superlight/page_processes.py:180
 msgid "Show each process under the one that started it"
 msgstr ""
 
-#: superlight/page_processes.py:369
+#: superlight/page_processes.py:385
 msgid "The selected process has already exited."
 msgstr ""
 
-#: superlight/page_resources.py:37 superlight/page_resources.py:55
-#: superlight/page_resources.py:61
+#: superlight/page_resources.py:39 superlight/page_resources.py:58
+#: superlight/page_resources.py:64
 msgid "Collecting data…"
 msgstr ""
 
-#: superlight/page_resources.py:39
+#: superlight/page_resources.py:41
 msgid "Overall usage"
 msgstr ""
 
-#: superlight/page_resources.py:43
+#: superlight/page_resources.py:46
 msgid "CPU cores"
 msgstr ""
 
-#: superlight/page_resources.py:45
+#: superlight/page_resources.py:48
 msgid "Receiving"
 msgstr ""
 
-#: superlight/page_resources.py:45
+#: superlight/page_resources.py:48
 msgid "Total Received"
 msgstr ""
 
-#: superlight/page_resources.py:46
+#: superlight/page_resources.py:49
 msgid "Sending"
 msgstr ""
 
-#: superlight/page_resources.py:46
+#: superlight/page_resources.py:49
 msgid "Total Sent"
 msgstr ""
 
-#: superlight/page_resources.py:47
+#: superlight/page_resources.py:50
 msgid "Network"
 msgstr ""
 
-#: superlight/page_resources.py:49
+#: superlight/page_resources.py:52
 msgid "Reading"
 msgstr ""
 
-#: superlight/page_resources.py:49
+#: superlight/page_resources.py:52
 msgid "Total Read"
 msgstr ""
 
-#: superlight/page_resources.py:50
+#: superlight/page_resources.py:53
 msgid "Writing"
 msgstr ""
 
-#: superlight/page_resources.py:50
+#: superlight/page_resources.py:53
 msgid "Total Written"
 msgstr ""
 
-#: superlight/page_resources.py:51
+#: superlight/page_resources.py:54
 msgid "Disk"
 msgstr ""
 
-#: superlight/page_resources.py:63
+#: superlight/page_resources.py:66
 msgid "Fan Speed"
 msgstr ""
 
-#: superlight/page_resources.py:120
+#: superlight/page_resources.py:163
 msgid "Offline"
 msgstr ""
 
-#: superlight/page_resources.py:133
+#: superlight/page_resources.py:177
 msgid "Usage unavailable from driver"
 msgstr ""
 
-#: superlight/page_resources.py:141
+#: superlight/page_resources.py:188
 msgid "Not configured"
 msgstr ""
 
-#: superlight/page_resources.py:146 superlight/page_resources.py:155
+#: superlight/page_resources.py:194 superlight/page_resources.py:199
 msgid "Unavailable"
 msgstr ""
 
@@ -728,26 +767,26 @@ msgstr ""
 msgid "Measure again"
 msgstr ""
 
-#: superlight/page_storage.py:237
+#: superlight/page_storage.py:242
 #, python-format
 msgid "used of %s"
 msgstr ""
 
-#: superlight/page_storage.py:238
+#: superlight/page_storage.py:243
 #, python-format
 msgid "%s free"
 msgstr ""
 
-#: superlight/page_storage.py:241
+#: superlight/page_storage.py:246
 #, python-format
 msgid "%s are kept by the file system for the system and can't be used."
 msgstr ""
 
-#: superlight/page_storage.py:290
+#: superlight/page_storage.py:295
 msgid "Measuring…"
 msgstr ""
 
-#: superlight/page_storage.py:292
+#: superlight/page_storage.py:297
 msgid "There is nothing on this drive."
 msgstr ""
 
@@ -755,15 +794,15 @@ msgstr ""
 msgid "Some files could not be deleted"
 msgstr ""
 
-#: superlight/page_storage.py:421
+#: superlight/page_storage.py:423
 msgid "Explore Home Folder…"
 msgstr ""
 
-#: superlight/page_storage.py:424
+#: superlight/page_storage.py:426
 msgid "Explore File System…"
 msgstr ""
 
-#: superlight/page_storage.py:424
+#: superlight/page_storage.py:426
 msgid "Explore Folders…"
 msgstr ""
 
@@ -875,6 +914,20 @@ msgstr ""
 msgid "Could not delete it"
 msgstr ""
 
+#: superlight/view_folders.py:396
+#, python-format
+msgid "%d item moved to the trash"
+msgid_plural "%d items moved to the trash"
+msgstr[0] ""
+msgstr[1] ""
+
+#: superlight/view_folders.py:398
+#, python-format
+msgid "%d item deleted"
+msgid_plural "%d items deleted"
+msgstr[0] ""
+msgstr[1] ""
+
 #: superlight/chunks/cache.py:10
 msgid "Cache"
 msgstr ""
@@ -896,6 +949,10 @@ msgstr ""
 
 #: superlight/chunks/cache.py:23
 msgid "Clear Cache"
+msgstr ""
+
+#: superlight/chunks/cache.py:24
+msgid "Cache cleared"
 msgstr ""
 
 #: superlight/chunks/flatpak.py:44 superlight/chunks/flatpak.py:201
@@ -1017,4 +1074,8 @@ msgstr ""
 
 #: superlight/chunks/trash.py:70
 msgid "Empty Trash"
+msgstr ""
+
+#: superlight/chunks/trash.py:71
+msgid "Trash emptied"
 msgstr ""

@@ -1,7 +1,7 @@
 import gettext
 import locale
 
-from gi.repository import GLib
+from gi.repository import Gio, GLib
 from xapp.util import l10n
 
 l10n("superlight")
@@ -13,6 +13,13 @@ except OSError:
 
 # pixels between page content and edges, and between tables and their button box
 MARGIN = 10
+
+
+def report(window, message):
+    """Logs an action in the console and shows it as a desktop notification."""
+    print(message, flush=True)
+    notification = Gio.Notification.new(message)
+    window.get_application().send_notification(None, notification)
 
 
 def format_decimal(value):

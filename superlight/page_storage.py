@@ -9,7 +9,7 @@ gi.require_version("Gtk", "3.0")
 from gi.repository import GLib, Gtk
 from xapp.threading import run_async, run_idle
 
-from superlight import MARGIN, _, format_size, rgb
+from superlight import MARGIN, _, format_size, report, rgb
 from superlight.chunks.cache import Cache
 from superlight.chunks.flatpak import Flatpak
 from superlight.chunks.folder import Folder
@@ -362,7 +362,7 @@ class StoragePage(Gtk.Stack):
         self.cleanup_box.show_all()
 
     def on_cleanup_clicked(self, _button, cleanup):
-        self.confirm(cleanup.question, cleanup.warning, cleanup.button, lambda: self.clean(cleanup.action))
+        self.confirm(cleanup.question, cleanup.warning, cleanup.button, lambda: self.clean(cleanup))
 
     def confirm(self, question, warning, button, action):
         dialog = Gtk.MessageDialog(transient_for=self.window, modal=True, message_type=Gtk.MessageType.QUESTION,
@@ -393,23 +393,25 @@ class StoragePage(Gtk.Stack):
                 here.append(path)
         return here
 
-    def clean(self, action):
+    def clean(self, cleanup):
         """Runs a cleanup in a thread, then measures again."""
-        self.work(action)
+        self.work(cleanup)
 
     @run_async
-    def work(self, action):
-        failures = action()
-        self.cleaned(failures)
+    def work(self, cleanup):
+        failures = cleanup.action()
+        self.cleaned(cleanup, failures)
 
     @run_idle
-    def cleaned(self, failures):
+    def cleaned(self, cleanup, failures):
         self.measure(force=True)
         if failures:
             dialog = Gtk.MessageDialog(transient_for=self.window, modal=True, message_type=Gtk.MessageType.WARNING,
                                        buttons=Gtk.ButtonsType.CLOSE, text=_("Some files could not be deleted"))
             dialog.connect("response", lambda dialog, _response: dialog.destroy())
             dialog.present()
+        else:
+            report(self.window, cleanup.done)
 
     def show_explore_buttons(self, drive, mounts):
         """Shows the buttons to explore the drive: the home folder, if it is on this drive, and the drive itself."""

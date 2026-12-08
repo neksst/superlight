@@ -7,7 +7,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gio, GLib, GObject, Gtk, Pango
 
-from superlight import MARGIN, _, format_value
+from superlight import MARGIN, _, format_value, report
 from superlight.common_proc import process_stat, username
 from superlight.common_process import ProcessTable
 
@@ -56,6 +56,11 @@ ACTIONS = {"end": (signal.SIGTERM, _("End Process"), _('End "%s"?'),
            "stop": (signal.SIGSTOP, _("Stop Process"), None, None, None, _("Could not stop the process")),
            "continue": (signal.SIGCONT, _("Continue Process"), None, None, None,
                         _("Could not continue the process"))}
+# What the console and the notification say once the signal was sent
+DONE = {"end": _("Process %d ended"),
+        "kill": _("Process %d killed"),
+        "stop": _("Process %d stopped"),
+        "continue": _("Process %d continued")}
 # Which processes can be shown, as (key used in the settings, title)
 VIEWS = (("all", _("All Processes")), ("mine", _("My Processes")), ("active", _("Active Processes")))
 
@@ -381,6 +386,7 @@ class ProcessesPage(ProcessTable, Gtk.Box):
             signal.pidfd_send_signal(descriptor, ACTIONS[action][0])
             if action in ("end", "kill"):
                 self.signaled[(pid, start)] = action
+            report(self.window, DONE[action] % pid)
         except (OSError, ValueError) as error:
             error_dialog = Gtk.MessageDialog(transient_for=self.window, modal=True,
                                              message_type=Gtk.MessageType.ERROR,

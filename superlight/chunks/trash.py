@@ -67,7 +67,8 @@ class Trash(Chunk):
             return failures
 
         return CleanupAction(_("Empty Trash…"), _("Empty the trash?"),
-                             _("%s will be deleted for good.") % format_size(size), _("Empty Trash"), empty)
+                             _("%s will be deleted for good.") % format_size(size), _("Empty Trash"), empty,
+                             _("Trash emptied"))
 
     def click(self, page):
         # Open the trash in the file manager, which shows the files with their original names

@@ -8,7 +8,7 @@ import gi
 gi.require_version("Gtk", "3.0")
 from gi.repository import Gio, GLib, GObject, Gtk, Pango
 
-from superlight import MARGIN, _, format_value
+from superlight import MARGIN, _, format_value, report
 from superlight.common_proc import process_stat
 from superlight.common_process import ProcessTable
 
@@ -54,6 +54,11 @@ ACTIONS = {"end": (signal.SIGTERM, _("End Application"), _('End "%s"?'),
            "stop": (signal.SIGSTOP, _("Stop Application"), None, None, None, _("Could not stop the application")),
            "continue": (signal.SIGCONT, _("Continue Application"), None, None, None,
                         _("Could not continue the application"))}
+# What the console and the notification say once the signal was sent
+DONE = {"end": _('Application "%s" ended'),
+        "kill": _('Application "%s" killed'),
+        "stop": _('Application "%s" stopped'),
+        "continue": _('Application "%s" continued')}
 
 App = namedtuple("App", ("id", "name", "icon"))
 
@@ -344,8 +349,9 @@ class AppsPage(ProcessTable, Gtk.Box):
             return
         _signal, _title, question, warning, button, _error = ACTIONS[action]
         key = model[iterator][0]
+        name = model[iterator][2]
         if question is None:
-            self.send_signal(action, list(self.members.get(key, ())), key)
+            self.send_signal(action, list(self.members.get(key, ())), key, name)
             return
         confirmation = Gtk.MessageDialog(transient_for=self.window, modal=True,
                                          message_type=Gtk.MessageType.QUESTION, buttons=Gtk.ButtonsType.NONE,
@@ -356,15 +362,15 @@ class AppsPage(ProcessTable, Gtk.Box):
         confirm.get_style_context().add_class("destructive-action")
         confirmation.set_default_response(Gtk.ResponseType.ACCEPT)
         confirmation.get_widget_for_response(Gtk.ResponseType.ACCEPT).grab_focus()
-        confirmation.connect("response", self.on_signal_response, action, list(self.members.get(key, ())), key)
+        confirmation.connect("response", self.on_signal_response, action, list(self.members.get(key, ())), key, name)
         confirmation.present()
 
-    def on_signal_response(self, dialog, response, action, members, key):
+    def on_signal_response(self, dialog, response, action, members, key, name):
         dialog.destroy()
         if response == Gtk.ResponseType.ACCEPT:
-            self.send_signal(action, members, key)
+            self.send_signal(action, members, key, name)
 
-    def send_signal(self, action, members, key):
+    def send_signal(self, action, members, key, name):
         """Sends the signal of an action to each process of an application."""
         failure = None
         sent = False
@@ -386,6 +392,8 @@ class AppsPage(ProcessTable, Gtk.Box):
         if sent and action in ("end", "kill"):
             self.signaled.add(key)
             self.view.queue_draw()
+        if sent:
+            report(self.window, DONE[action] % name)
         if failure is not None:
             error_dialog = Gtk.MessageDialog(transient_for=self.window, modal=True,
                                              message_type=Gtk.MessageType.ERROR, buttons=Gtk.ButtonsType.CLOSE,
